@@ -13,6 +13,7 @@ body {
   --accent-strong: #a3132c;
   --accent-soft: #fde9ec;
   --gold: #d6a53a;
+  --special: #8b95a1;
   min-height: 100vh;
   background: var(--page-bg);
   color: var(--text);
@@ -40,7 +41,6 @@ body {
   --accent: #76b7ff;
   --accent-strong: #4a8fdb;
   --accent-soft: #142638;
-  --gold: #d7dce3;
 }
 
 .guide-header,
@@ -354,8 +354,26 @@ body {
   justify-self: center;
   border: 2px solid var(--page-bg);
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--kind-color, var(--accent));
+  box-shadow: 0 0 0 1px var(--kind-color, var(--accent));
+}
+
+.timeline-item--film {
+  --kind-color: var(--accent);
+  --kind-text: var(--accent-strong);
+  --kind-surface: var(--accent-soft);
+}
+
+.timeline-item--series {
+  --kind-color: var(--gold);
+  --kind-text: #75520d;
+  --kind-surface: #fff3cd;
+}
+
+.timeline-item--special {
+  --kind-color: var(--special);
+  --kind-text: #52606d;
+  --kind-surface: #eef1f4;
 }
 
 .timeline-card {
@@ -383,14 +401,10 @@ body {
 .timeline-card__kind {
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  background: var(--kind-surface, var(--accent-soft));
+  color: var(--kind-text, var(--accent-strong));
   font-size: 0.68rem;
   font-weight: 800;
-}
-
-.theme-star-wars .timeline-card__kind {
-  color: #c4dfff;
 }
 
 .timeline-card__era {
@@ -405,24 +419,18 @@ body {
   line-height: 1.4;
 }
 
-.theme-star-wars .timeline-list::before {
-  background: linear-gradient(to bottom, #68adff 0 34%, #68e0a1 34% 67%, #ff6474 67%);
-  opacity: 0.7;
+.theme-star-wars .timeline-item--film {
+  --kind-text: #c4dfff;
 }
 
-.theme-star-wars .timeline-item:nth-child(3n + 1) .timeline-item__marker {
-  background: #68adff;
-  box-shadow: 0 0 0 1px #68adff, 0 0 0.8rem rgb(104 173 255 / 55%);
+.theme-star-wars .timeline-item--series {
+  --kind-text: #f3cb66;
+  --kind-surface: #3a301b;
 }
 
-.theme-star-wars .timeline-item:nth-child(3n + 2) .timeline-item__marker {
-  background: #68e0a1;
-  box-shadow: 0 0 0 1px #68e0a1, 0 0 0.8rem rgb(104 224 161 / 45%);
-}
-
-.theme-star-wars .timeline-item:nth-child(3n) .timeline-item__marker {
-  background: #ff6474;
-  box-shadow: 0 0 0 1px #ff6474, 0 0 0.8rem rgb(255 100 116 / 45%);
+.theme-star-wars .timeline-item--special {
+  --kind-text: #c1cad4;
+  --kind-surface: #293442;
 }
 
 .guide-footer {

@@ -3,11 +3,13 @@
 <% marvel_nav_class = ["franchise-nav__link", ("is-active" unless star_wars)].compact.join(" ") %>
 <% star_wars_nav_class = ["franchise-nav__link", ("is-active" if star_wars)].compact.join(" ") %>
 
+<% content_for :title, "#{franchise_name} | Star Filmes" %>
+
 <main class="guide-page <%= star_wars ? "theme-star-wars" : "theme-marvel" %>">
   <header class="guide-header">
-    <%= link_to user_path, class: "brand-mark", aria: { label: "Ordem de Maratona, início" } do %>
-      <span class="brand-mark__symbol" aria-hidden="true">OM</span>
-      <span>ORDEM<span class="brand-mark__divider">/</span>MARATONA</span>
+    <%= link_to user_path, class: "brand-mark", aria: { label: "Star Filmes, início" } do %>
+      <span class="brand-mark__symbol" aria-hidden="true">SF</span>
+      <span>STAR<span class="brand-mark__divider"> </span>FILMES</span>
     <% end %>
 
     <nav class="franchise-nav" aria-label="Escolha uma franquia">
@@ -61,7 +63,8 @@
 
     <ol class="timeline-list">
       <% @timeline.each_with_index do |(title, kind, era), index| %>
-        <li class="timeline-item">
+        <% kind_class = timeline_kind_class(kind) %>
+        <li class="timeline-item timeline-item--<%= kind_class %>">
           <span class="timeline-item__number"><%= "%02d" % (index + 1) %></span>
           <span class="timeline-item__marker" aria-hidden="true"></span>
           <article class="timeline-card">

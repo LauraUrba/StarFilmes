@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
-  root "tela_principal#index"
+  root to: redirect("/users/sign_in")
   get "user", to: "tela_principal#index", as: :user
   get "user/:franchise", to: "tela_principal#index",
       as: :user_franchise,
