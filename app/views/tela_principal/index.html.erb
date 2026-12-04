@@ -1,0 +1,83 @@
+<% star_wars = @franchise == "star-wars" %>
+<% franchise_name = star_wars ? "Star Wars" : "Marvel" %>
+<% marvel_nav_class = ["franchise-nav__link", ("is-active" unless star_wars)].compact.join(" ") %>
+<% star_wars_nav_class = ["franchise-nav__link", ("is-active" if star_wars)].compact.join(" ") %>
+
+<main class="guide-page <%= star_wars ? "theme-star-wars" : "theme-marvel" %>">
+  <header class="guide-header">
+    <%= link_to user_path, class: "brand-mark", aria: { label: "Ordem de Maratona, início" } do %>
+      <span class="brand-mark__symbol" aria-hidden="true">OM</span>
+      <span>ORDEM<span class="brand-mark__divider">/</span>MARATONA</span>
+    <% end %>
+
+    <nav class="franchise-nav" aria-label="Escolha uma franquia">
+      <%= link_to "Marvel",
+          user_franchise_path(franchise: "marvel"),
+          class: marvel_nav_class,
+          aria: { current: ("page" unless star_wars) } %>
+      <%= link_to "Star Wars",
+          user_franchise_path(franchise: "star-wars"),
+          class: star_wars_nav_class,
+          aria: { current: ("page" if star_wars) } %>
+    </nav>
+
+    <div class="account-area">
+      <% if user_signed_in? %>
+        <span class="account-area__email"><%= current_user.email %></span>
+        <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "account-area__button" %>
+      <% else %>
+        <%= link_to "Entrar", new_user_session_path, class: "account-area__button" %>
+      <% end %>
+    </div>
+  </header>
+
+  <section class="guide-hero">
+    <p class="guide-eyebrow"><span class="guide-eyebrow__dot"></span> GUIA CRONOLÓGICO</p>
+    <h1>Sua próxima maratona,<br><span>no caminho certo.</span></h1>
+    <p class="guide-hero__description">
+      Filmes e séries em ordem dos acontecimentos. Escolha um universo e siga a trilha.
+    </p>
+    <div class="guide-hero__legend" aria-label="Legenda">
+      <span><i class="legend-dot legend-dot--film"></i> Filme</span>
+      <span><i class="legend-dot legend-dot--series"></i> Série</span>
+      <span><i class="legend-dot legend-dot--special"></i> Especial</span>
+    </div>
+  </section>
+
+  <section class="timeline-section" aria-labelledby="timeline-title">
+    <div class="timeline-heading">
+      <div>
+        <p class="section-kicker">SUA ROTA</p>
+        <h2 id="timeline-title"><%= franchise_name %></h2>
+      </div>
+      <p class="timeline-count"><%= @timeline.length %> etapas</p>
+    </div>
+
+    <% if star_wars %>
+      <p class="timeline-note">A trilha usa a cronologia da saga; temporadas são apresentadas em bloco.</p>
+    <% else %>
+      <p class="timeline-note">A trilha acompanha a linha do tempo do MCU; temporadas são apresentadas em bloco.</p>
+    <% end %>
+
+    <ol class="timeline-list">
+      <% @timeline.each_with_index do |(title, kind, era), index| %>
+        <li class="timeline-item">
+          <span class="timeline-item__number"><%= "%02d" % (index + 1) %></span>
+          <span class="timeline-item__marker" aria-hidden="true"></span>
+          <article class="timeline-card">
+            <div class="timeline-card__topline">
+              <span class="timeline-card__kind"><%= kind %></span>
+              <span class="timeline-card__era"><%= era %></span>
+            </div>
+            <h3><%= title %></h3>
+          </article>
+        </li>
+      <% end %>
+    </ol>
+  </section>
+
+  <footer class="guide-footer">
+    <span>Um guia de maratona feito por fãs, para fãs.</span>
+    <span>Ordem narrativa · <%= franchise_name %></span>
+  </footer>
+</main>

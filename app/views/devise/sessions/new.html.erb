@@ -1,0 +1,36 @@
+<% content_for :title, "Entrar" %>
+
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="auth-title">
+    <p class="auth-eyebrow">Bem-vindo de volta</p>
+    <h1 id="auth-title">Entrar</h1>
+    <p class="auth-description">Acesse sua conta para continuar.</p>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "auth-form" }) do |f| %>
+      <div class="auth-field">
+        <%= f.label :email, "E-mail" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "auth-input", required: true %>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :password, "Senha" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "auth-input", required: true %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="auth-checkbox">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me, "Manter conectado" %>
+        </div>
+      <% end %>
+
+      <div class="auth-actions">
+        <%= f.submit "Entrar", class: "auth-submit" %>
+      </div>
+    <% end %>
+
+    <div class="auth-links">
+      <%= render "devise/shared/links" %>
+    </div>
+  </section>
+</main>
